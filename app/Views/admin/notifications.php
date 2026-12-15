@@ -1,0 +1,8 @@
+<?php /** @var array $list */ include __DIR__ . '/_nav.php'; $st = ['DaGui' => ['Đã gửi', 'ok'], 'ThatBai' => ['Thất bại', 'bad'], 'ChoGui' => ['Chờ gửi', 'warn']]; ?>
+<div class="pagehead"><div><h1>Thông báo Email &amp; trong hệ thống</h1><p class="muted">Xác nhận được gửi ngay khi đặt, đổi, hủy lịch. Nhắc lịch gửi cho lịch trong 24 giờ tới; email thất bại được gửi lại.</p></div>
+  <form method="post" action="<?= url('/quan-ly/thong-bao/gui') ?>"><?= csrf_field() ?><button class="btn brass">Gửi nhắc lịch ngay</button></form></div>
+<div class="card"><?php if (!$list): ?><p class="muted">Chưa có thông báo nào.</p><?php else: ?>
+<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Khách</th><th>Kênh</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody>
+<?php foreach ($list as $t): [$lb, $k] = $st[$t->trangThai] ?? [$t->trangThai, 'muted']; ?><tr><td class="nowrap"><?= fmt_dt($t->thoiGianGui) ?></td><td><?= e($t->tenKhach) ?><div class="muted small"><?= e($t->kenh === 'Email' ? ($t->emailKhach ?? '') : $t->sdtKhach) ?></div></td><td><?= $t->kenh === 'Email' ? badge('Email', 'info') : badge('Trong hệ thống', 'muted') ?></td><td><b><?= e($t->tieuDe) ?></b><br><?= e($t->noiDung) ?></td><td><?= badge($lb, $k) ?></td></tr><?php endforeach; ?>
+</tbody></table></div><?php endif; ?>
+<p class="muted small" style="margin-top:12px">Bản demo ghi tin vào <code>storage/logs/mail.log</code>. Muốn gửi email thật: đặt <code>mail.driver = 'mail'</code> trong <code>app/Config/config.php</code> (cần cấu hình SMTP/sendmail cho PHP) hoặc viết một <code>EmailGateway</code> mới (PHPMailer, SendGrid…).</p></div>
