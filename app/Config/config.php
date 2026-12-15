@@ -4,7 +4,7 @@
  */
 return [
     'app' => [
-        'name'     => 'Hair Salon',
+        'name'     => 'Báo Hair',
         'timezone' => 'Asia/Ho_Chi_Minh',
     ],
     'db' => [

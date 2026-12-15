@@ -1,11 +1,12 @@
 :root{
-  --ink:#1c1714; --ink-2:#4a403a; --muted:#7d7168;
-  --paper:#f5efe6; --card:#fffdf9; --line:#e2d8c8;
-  --brass:#b5833f; --brass-d:#8a5f26; --oxblood:#7b2d26;
+  --ink:#16130c; --ink-2:#423c2e; --muted:#6b6452;
+  --paper:#fffdf5; --card:#fff; --line:#eee4c4;
+  --brass:#ffc700; --brass-d:#7d5a00; --oxblood:#c97a00;
   --ok:#2f6b4f; --warn:#a8691a; --bad:#a3342b; --info:#2c5a7a;
-  --radius:10px; --shadow:0 1px 2px rgba(28,23,20,.06),0 8px 24px rgba(28,23,20,.06);
+  --radius:14px; --shadow:0 6px 20px rgba(125,90,0,.08);
   --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --display:'Playfair Display',Georgia,'Times New Roman',serif;
+  --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --spots:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2796%27%20height%3D%2796%27%20fill%3D%27none%27%20stroke%3D%27%2316130c%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%3E%3Cg%20fill%3D%27%23c97a00%27%20stroke%3D%27none%27%3E%3Cellipse%20cx%3D%2726%27%20cy%3D%2726%27%20rx%3D%279%27%20ry%3D%277%27/%3E%3Cellipse%20cx%3D%2772%27%20cy%3D%2768%27%20rx%3D%2710%27%20ry%3D%278%27/%3E%3C/g%3E%3Cpath%20d%3D%27M13%2024q2-12%2015-11M39%2021q4%209-4%2017M27%2040q-10%200-13-8M59%2063q3-12%2016-10M85%2061q4%2011-7%2019M70%2082q-10%200-13-9%27/%3E%3Cg%20fill%3D%27%2316130c%27%20stroke%3D%27none%27%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%2720%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2773%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2752%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -144,3 +145,31 @@ details.edit[open]{padding:10px 0}
 .rate input:checked ~ label,.rate label:hover,.rate label:hover ~ label{color:var(--brass)}
 @media print{.topbar,footer,.no-print{display:none!important}.card{box-shadow:none}}
 .grid > .card,.split > .card,.split > aside > .card:first-child{margin-top:0}
+
+/* ===== Giao diện Báo Hair ===== */
+.topbar{background:var(--brass);color:var(--ink);border-bottom:3px solid var(--ink)}
+.topbar::before{display:none}
+.brand{color:var(--ink);font-size:1.5rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.logo{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#ffe58a var(--spots) center/40px}
+.nav a,.who,.who .role{color:var(--ink)}
+.nav a:hover{background:#16130c14;color:var(--ink)}
+.nav a.active,.nav a.active:hover{background:var(--ink);color:var(--brass)}
+.linkbtn{color:var(--ink);border-color:var(--ink)}
+.topbar .btn.brass{background:var(--ink);border-color:var(--ink);color:var(--brass)}
+.btn{border-radius:999px}
+.btn.brass{color:var(--ink);border-color:var(--ink)} .btn.brass:hover{background:#eab000}
+.btn:not(.brass):not(.ghost):not(.danger):hover{background:#322c1d}
+.hero{background:var(--brass);color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:56px 300px 56px 44px}
+.hero::after{right:0;top:0;bottom:0;width:260px;transform:none;opacity:1;background:var(--spots) 0 0/96px;border-left:2px solid var(--ink)}
+.hero h1{color:var(--ink);font-size:2.9rem;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--ink)}
+.hero .btn.brass{background:var(--ink);color:var(--brass)}
+.card{border-top:4px solid var(--brass)}
+th{background:#fff6cc;color:var(--ink-2)}
+.step.on i{color:var(--ink)}
+.svc-opt:has(input:checked){background:#fff6cc}
+.slot.sel{color:var(--brass)}
+.summary,.note{background:#fff9df}
+.stars,.rate input:checked ~ label,.rate label:hover,.rate label:hover ~ label{color:#e0a000}
+footer{background:var(--ink);color:#e9dfbc;border-top:8px solid var(--brass)}
+@media(max-width:700px){.hero{padding:30px 22px 74px}.hero h1{font-size:2rem}.hero::after{top:auto;left:0;width:auto;height:48px;border-left:0;border-top:2px solid var(--ink)}}

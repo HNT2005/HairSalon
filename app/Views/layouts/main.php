@@ -16,13 +16,13 @@ $menus = [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title ?? config('app.name')) ?> · <?= e(config('app.name')) ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:wght@700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="<?= url('/') ?>">Hair<span>Salon</span></a>
+    <a class="brand" href="<?= url('/') ?>"><i class="logo" aria-hidden="true"></i>Báo Hair</a>
     <nav class="nav">
       <a href="<?= url('/') ?>" class="<?= $path === url('/') || $path === rtrim(url('/'), '/') ? 'active' : '' ?>">Trang chủ</a>
       <?php foreach ($menus[$role] ?? [] as [$p, $label]): ?>

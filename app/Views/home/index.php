@@ -3,7 +3,7 @@
   <p>Chọn dịch vụ, chọn thợ, chọn giờ trống — không còn xếp hàng chờ hay gọi điện nhiều lần.</p>
   <div class="actions">
     <a class="btn brass lg" href="<?= url('/dat-lich') ?>">Đặt lịch ngay</a>
-    <a class="btn ghost lg" style="color:#fff;border-color:#ffffff66" href="#bang-gia">Xem bảng giá</a>
+    <a class="btn ghost lg" href="#bang-gia">Xem bảng giá</a>
   </div>
 </section>
 
